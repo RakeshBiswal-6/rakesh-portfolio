@@ -8,10 +8,11 @@ const SECTION_ZONES = [
   { id: 'skills', code: '03', label: 'ENGINEERING' },
   { id: 'experience', code: '04', label: 'EXPERIENCE' },
   { id: 'projects', code: '05', label: 'PROJECTS' },
-  { id: 'education', code: '06', label: 'CREDENTIALS' },
-  { id: 'creative-lab', code: '07', label: 'CREATIVE LAB' },
-  { id: 'github', code: '08', label: 'TELEMETRY' },
-  { id: 'contact', code: '09', label: 'TERMINAL' },
+  { id: 'world', code: '06', label: '3D WORLD' },
+  { id: 'education', code: '07', label: 'CREDENTIALS' },
+  { id: 'creative-lab', code: '08', label: 'CREATIVE LAB' },
+  { id: 'github', code: '09', label: 'TELEMETRY' },
+  { id: 'contact', code: '10', label: 'TERMINAL' },
 ];
 
 export default function IsometricHUD() {
@@ -80,7 +81,7 @@ export default function IsometricHUD() {
           { label: 'AI LAB', href: '#ai-lab' },
           { label: 'SKILLS', href: '#skills' },
           { label: 'PROJECTS', href: '#projects' },
-          { label: 'EXPERIENCE', href: '#experience' },
+          { label: '3D WORLD', href: '#world' },
           { label: 'CONTACT', href: '#contact' },
         ].map((node) => (
           <a

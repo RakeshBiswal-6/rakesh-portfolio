@@ -51,6 +51,16 @@ export const portfolioData = {
       githubUsername: "RakeshBiswal-6",
       linkedin: "https://linkedin.com/in/rakesh-biswal",
       instagram: "https://www.instagram.com/rakesh._.biswal/",
+      // EDITABLE_PLACEHOLDER: Add your external 3D & design portfolio profile URLs when created
+      sketchfab: "",
+      artstation: "",
+      behance: "",
+      spline: "",
+    },
+    // EDITABLE_PLACEHOLDER: Paste your published Spline / Sketchfab embed URLs to display live 3D embeds in Creative Lab
+    embeds3D: {
+      splineSceneUrl: "", // e.g. "https://my.spline.design/your-scene-id/"
+      sketchfabEmbedUrl: "", // e.g. "https://sketchfab.com/models/YOUR_MODEL_ID/embed"
     },
     brandStatement: "RAKESH BISWAL · Software Developer · AI/ML · Creative Technologist",
   },
@@ -480,6 +490,41 @@ export const portfolioData = {
       // EDITABLE_PLACEHOLDER: Add issuing platform name, credential ID, image path & verification URL
       imageUrl: null,
       verificationUrl: null,
+    },
+  ],
+
+  worldStations: [
+    {
+      id: "face-attendance",
+      title: "Face Recognition AI",
+      category: "Computer Vision · Keras",
+      pos: [-6.5, 0, -5.5],
+      color: "#8B5CF6",
+      summary: "Automated biometric attendance with OpenCV, Keras, QR validation, and Firebase/SQLite.",
+    },
+    {
+      id: "aqi-monitoring",
+      title: "Air Quality ML",
+      category: "Random Forest · Plotly",
+      pos: [6.5, 0, -5.5],
+      color: "#38BDF8",
+      summary: "Atmospheric pollutant forecasting (PM2.5, PM10, NO2, SO2, CO) with ensemble ML.",
+    },
+    {
+      id: "movie-recommendation",
+      title: "Movie Recommender",
+      category: "NLP · Cosine Similarity",
+      pos: [-6.5, 0, 5.5],
+      color: "#A855F7",
+      summary: "Content-based discovery engine combining metadata vectorization and TMDB API.",
+    },
+    {
+      id: "3d-portfolio",
+      title: "3D Digital Universe",
+      category: "React · Three.js · GSAP",
+      pos: [6.5, 0, 5.5],
+      color: "#22D3EE",
+      summary: "Interactive WebGL portfolio with custom 3D portrait stage and AI pipeline lab.",
     },
   ],
 

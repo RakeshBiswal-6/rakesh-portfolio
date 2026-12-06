@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Sliders, RotateCcw } from 'lucide-react';
 import { usePrefersReducedMotion } from '../utils/accessibility';
+import External3DShowcase from '../components/External3DShowcase';
 
 /**
  * Interactive Flow-Field Particle Canvas (Creative Coding Experiment 01)
@@ -280,6 +281,9 @@ export default function CreativeLab() {
           </div>
         </div>
       </div>
+
+      {/* Spline & Sketchfab Embed Studio */}
+      <External3DShowcase />
     </section>
   );
 }

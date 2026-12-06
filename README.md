@@ -14,7 +14,8 @@ An immersive, interactive 3D developer portfolio built for **Rakesh Biswal** (Co
   - **Interactive 3D Tech Module Inspector** (`Interactive3DObject.jsx`) paired with categorized skills and code workstation previews.
 - **Project Showcase & Inspector**: Filterable project gallery with bespoke architectural SVG covers, 3D tilt hover interactions, and a detailed modal showing Problem, Solution, Architecture Flow, and Tech Stack.
 - **Experience, Education & Certificates**: Verified timeline and interactive full-screen Certificate Viewer (`CertificateModal.jsx`).
-- **Creative Visual Lab**: Live interactive Flow Field Canvas, Parametric Harmonic Wave modulator, and Kinetic 3D Typography specimen.
+- **Creative Visual Lab & 3D Platform Embeds**: Live interactive Flow Field Canvas, Parametric Harmonic Wave modulator, Kinetic 3D Typography specimen, plus a **Spline Scene & Sketchfab Model Embed Studio** (`External3DShowcase.jsx`).
+- **Interactive 3D Cyber-Rover World**: Explorable Three.js/R3F arena (`WorldExplorer.jsx` + `Interactive3DWorld.jsx`) with WASD / Arrow keys, click-to-drive, mobile touch D-pad, auto-pilot tour, collectible neural shards, and project beacons.
 - **Live GitHub Telemetry**: Real-time public GitHub API integration for `@RakeshBiswal-6` with graceful offline fallback.
 - **Real PDF Resume & Contact Dispatch**: Interactive Curriculum Vitae preview with genuine PDF download (`public/assets/Rakesh_Biswal_Resume.pdf`) and validated contact form supporting configurable API endpoints or `mailto:` client dispatch.
 
@@ -54,6 +55,7 @@ All portfolio content, links, and placeholders live in [`src/data/portfolioData.
 2. **Official Resume PDF**: Replace `public/assets/Rakesh_Biswal_Resume.pdf` with your latest PDF if desired.
 3. **Contact Form API**: Set `personal.contactFormEndpoint` (e.g., Formspree URL) for server-side form submission without opening an email client.
 4. **Certificates & Project Demos**: Attach certificate image paths (`imageUrl`), verification links (`verificationUrl`), and specific project repo/demo URLs (`liveUrl`).
+5. **3D Platform Profiles & Embeds**: Set `personal.contact.sketchfab`, `artstation`, `behance`, `spline` and `personal.embeds3D.splineSceneUrl` / `sketchfabEmbedUrl`.
 
 ---
 

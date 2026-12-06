@@ -8,6 +8,7 @@ import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import IsometricHUD from './components/IsometricHUD';
+import SideSectionRail from './components/SideSectionRail';
 import MarqueeText from './components/MarqueeText';
 import ResumeModal from './components/ResumeModal';
 import CertificateModal from './components/CertificateModal';
@@ -18,6 +19,7 @@ import AILab from './sections/AILab';
 import Skills from './sections/Skills';
 import Experience from './sections/Experience';
 import Projects from './sections/Projects';
+import WorldExplorer from './sections/WorldExplorer';
 import Education from './sections/Education';
 import CreativeLab from './sections/CreativeLab';
 import GithubSection from './sections/GithubSection';
@@ -87,8 +89,9 @@ export default function App() {
       {/* Futuristic Floating Navigation */}
       <Navbar onOpenResume={() => setResumeOpen(true)} />
 
-      {/* Desktop Telemetry HUD */}
+      {/* Desktop Telemetry HUD & Side Navigation Rail */}
       <IsometricHUD />
+      <SideSectionRail />
 
       {/* Main Content Flow */}
       <main ref={mainRef} className="relative z-10">
@@ -99,6 +102,7 @@ export default function App() {
         <Skills />
         <Experience onInspectCertificate={setActiveCertificate} />
         <Projects />
+        <WorldExplorer />
         <Education onInspectCertificate={setActiveCertificate} />
         <CreativeLab />
         <GithubSection />
