@@ -1,111 +1,121 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Star, GitFork, GitCommit, ArrowUpRight, Flame, Orbit } from 'lucide-react';
+import { BookOpen, Star, GitFork, Users, ArrowUpRight, Orbit, RefreshCw } from 'lucide-react';
 import { GithubIcon } from '../components/Icons';
 import { portfolioData } from '../data/portfolioData';
 
 export default function GithubSection() {
   const { github } = portfolioData;
+  const [profile, setProfile] = useState(null);
+  const [repos, setRepos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [liveError, setLiveError] = useState(false);
 
-  // 36 weeks contribution grid
-  const weeks = 36;
-  const days = 7;
-  const grid = Array.from({ length: weeks }, (_, wIdx) =>
-    Array.from({ length: days }, (_, dIdx) => {
-      const v = Math.sin(wIdx * 0.45) * Math.cos(dIdx * 0.65);
-      const active = v > 0.1 || (v > -0.2 && (wIdx + dIdx) % 3 === 0);
-      return active ? (v > 0.5 ? 3 : v > 0.2 ? 2 : 1) : 0;
-    })
-  );
+  useEffect(() => {
+    let active = true;
+    const fetchGithub = async () => {
+      try {
+        setLoading(true);
+        const [userRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${github.username}`),
+          fetch(`https://api.github.com/users/${github.username}/repos?sort=updated&per_page=4`),
+        ]);
 
-  const colors = [
-    'bg-white/[0.04]',
-    'bg-accentViolet/30 border border-accentViolet/40',
-    'bg-accentViolet/60 border border-accentViolet/70 shadow-purple-glow',
-    'bg-accentPurple border border-white shadow-[0_0_12px_rgba(168,85,247,0.8)]',
-  ];
+        if (!userRes.ok || !reposRes.ok) {
+          throw new Error('GitHub API unavailable');
+        }
+
+        const userData = await userRes.json();
+        const reposData = await reposRes.json();
+
+        if (active) {
+          setProfile(userData);
+          setRepos(Array.isArray(reposData) ? reposData : []);
+          setLiveError(false);
+        }
+      } catch {
+        if (active) {
+          setLiveError(true);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    fetchGithub();
+    return () => {
+      active = false;
+    };
+  }, [github.username]);
+
+  const displayedRepos =
+    repos.length > 0
+      ? repos.map((r) => ({
+          name: r.name,
+          desc: r.description || 'Repository hosted on GitHub.',
+          language: r.language || 'Code',
+          stars: r.stargazers_count,
+          forks: r.forks_count,
+          url: r.html_url,
+          isLive: true,
+        }))
+      : github.featuredRepos.map((r) => ({ ...r, isLive: false }));
 
   return (
-    <section id="github" className="relative py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto select-none">
-      {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-16">
+    <section id="github" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="flex flex-col items-center text-center mb-14">
         <motion.span
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-xs font-mono uppercase tracking-[0.25em] text-accentViolet mb-2 flex items-center gap-1.5"
+          className="text-xs font-mono uppercase tracking-[0.25em] text-accentViolet mb-2 flex items-center gap-2"
         >
           <Orbit className="w-3.5 h-3.5" />
-          <span>05 / DEVELOPER CONTROL ROOM</span>
+          <span>08 / DEVELOPER CONTROL ROOM</span>
         </motion.span>
         <motion.h2
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.08 }}
           className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-luxury-silver"
         >
-          GITHUB & TELEMETRY
+          GITHUB & OPEN SOURCE
         </motion.h2>
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.14 }}
           className="text-textMuted text-sm max-w-xl mt-3 font-sans"
         >
-          Control room telemetry for @{github.username}: repositories, commit activity, and open-source progress.
+          Live public repository telemetry for @{github.username}.
         </motion.p>
       </div>
 
-      {/* Stats Counter */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
-        {[
-          { label: 'Public Repositories', value: github.stats.repos, icon: BookOpen },
-          { label: 'Annual Contributions', value: github.stats.contributions, icon: GitCommit },
-          { label: 'Total Stars', value: github.stats.stars, icon: Star },
-          { label: 'Commits Logged', value: github.stats.commits, icon: Flame },
-        ].map((s, idx) => {
-          const Icon = s.icon;
-          return (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              className="p-5 rounded-2xl luxury-glass border-white/5 flex flex-col items-center text-center"
-            >
-              <div className="p-2 rounded-xl bg-white/5 text-accentViolet mb-3">
-                <Icon className="w-4 h-4" />
-              </div>
-              <span className="text-2xl sm:text-3xl font-extrabold font-display text-white">
-                {s.value}
-              </span>
-              <span className="text-[11px] font-mono text-textMuted mt-1">
-                {s.label}
-              </span>
-            </motion.div>
-          );
-        })}
-      </div>
-
-      {/* Contribution Activity Matrix */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="p-6 sm:p-8 rounded-3xl luxury-glass border-white/10 mb-10"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b border-white/10 gap-3">
-          <div className="flex items-center gap-3">
-            <GithubIcon className="w-5 h-5 text-accentViolet" />
+      {/* Live Telemetry Banner */}
+      <div className="p-6 sm:p-8 rounded-3xl luxury-glass border-white/10 mb-8 hud-frame">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div className="flex items-center gap-3.5">
+            <div className="p-3 rounded-2xl bg-accentViolet/15 border border-accentViolet/30">
+              <GithubIcon className="w-6 h-6 text-white" />
+            </div>
             <div>
               <h3 className="font-display font-bold text-lg text-white">
-                Contribution Telemetry
+                @{github.username}
               </h3>
-              <p className="text-xs font-mono text-textMuted">
-                Activity Progression · @{github.username}
+              <p className="text-xs font-mono text-textMuted flex items-center gap-2">
+                {loading ? (
+                  <>
+                    <RefreshCw className="w-3 h-3 animate-spin text-accentBlue" />
+                    <span>Syncing live GitHub API...</span>
+                  </>
+                ) : liveError ? (
+                  <span>Live API rate-limited / offline — displaying verified links</span>
+                ) : (
+                  <span className="text-emerald-400">Live GitHub API Connected</span>
+                )}
               </p>
             </div>
           </div>
@@ -114,58 +124,72 @@ export default function GithubSection() {
             href={github.profileUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-accentSilver hover:text-white px-3.5 py-1.5 rounded-full border border-white/10 hover:border-accentViolet/50 transition-colors w-fit"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-darkBg bg-white hover:bg-accentSilver px-5 py-2.5 rounded-full transition-all w-fit"
           >
-            <span>VIEW GITHUB PROFILE</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-accentViolet" />
+            <span>OPEN GITHUB PROFILE</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Matrix Canvas */}
-        <div className="overflow-x-auto pb-3">
-          <div className="flex gap-1.5 min-w-[650px]">
-            {grid.map((week, w) => (
-              <div key={w} className="flex flex-col gap-1.5">
-                {week.map((level, d) => (
-                  <div
-                    key={d}
-                    className={`w-3 h-3 rounded-[3px] transition-transform duration-150 hover:scale-125 ${colors[level]}`}
-                  />
-                ))}
+        {/* Live Stats (Only real API values when available) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
+          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-3">
+            <BookOpen className="w-5 h-5 text-accentBlue" />
+            <div>
+              <div className="text-xl font-display font-bold text-white">
+                {profile ? profile.public_repos : 'GitHub'}
               </div>
-            ))}
+              <div className="text-[11px] font-mono text-textMuted">
+                {profile ? 'Public Repositories' : 'Repositories on Profile'}
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-3">
+            <Users className="w-5 h-5 text-accentViolet" />
+            <div>
+              <div className="text-xl font-display font-bold text-white">
+                {profile ? profile.followers : 'Open Source'}
+              </div>
+              <div className="text-[11px] font-mono text-textMuted">
+                {profile ? 'GitHub Followers' : 'Active Builder'}
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-3">
+            <Star className="w-5 h-5 text-accentBlue" />
+            <div>
+              <div className="text-xl font-display font-bold text-white">
+                {profile
+                  ? repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
+                  : 'Verified'}
+              </div>
+              <div className="text-[11px] font-mono text-textMuted">
+                {profile ? 'Recent Repo Stars' : 'Direct GitHub Links'}
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-white/5 text-[11px] font-mono text-textMuted">
-          <span>Continuous learning & weekly commits</span>
-          <div className="flex items-center gap-1.5">
-            <span>Less</span>
-            {colors.map((c, i) => (
-              <div key={i} className={`w-2.5 h-2.5 rounded-[2px] ${c}`} />
-            ))}
-            <span>More</span>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Pinned Repositories */}
+      {/* Repositories Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {github.pinned.map((repo) => (
+        {displayedRepos.map((repo) => (
           <a
             key={repo.name}
             href={repo.url}
             target="_blank"
             rel="noreferrer"
-            className="p-5 rounded-2xl luxury-glass border-white/5 hover:border-accentViolet/40 transition-all duration-300 group flex flex-col justify-between"
+            className="p-5 rounded-2xl luxury-glass luxury-glass-hover border-white/10 group flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <h4 className="font-bold text-white text-base group-hover:text-accentViolet transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <h4 className="font-bold text-white text-base group-hover:text-accentBlue transition-colors truncate">
                   {repo.name}
                 </h4>
-                <span className="text-[10px] font-mono text-accentViolet px-2 py-0.5 rounded-full bg-accentViolet/10">
-                  Public
+                <span className="text-[10px] font-mono text-accentViolet px-2 py-0.5 rounded-full bg-accentViolet/10 shrink-0">
+                  {repo.isLive ? 'Live Repo' : 'Portfolio'}
                 </span>
               </div>
               <p className="text-xs text-textMuted font-sans leading-relaxed mb-4">
@@ -175,20 +199,27 @@ export default function GithubSection() {
 
             <div className="flex items-center justify-between pt-3 border-t border-white/5 text-xs font-mono text-textMuted">
               <span className="flex items-center gap-1.5 text-accentSilver">
-                <span className="w-2 h-2 rounded-full bg-accentViolet" />
+                <span className="w-2 h-2 rounded-full bg-accentBlue" />
                 {repo.language}
               </span>
 
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1 hover:text-white">
-                  <Star className="w-3.5 h-3.5 text-amber-400" />
-                  {repo.stars}
+              {repo.isLive ? (
+                <div className="flex items-center gap-3">
+                  <span className="flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 text-amber-400" />
+                    {repo.stars}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <GitFork className="w-3.5 h-3.5" />
+                    {repo.forks}
+                  </span>
+                </div>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-accentBlue">
+                  <span>Inspect</span>
+                  <ArrowUpRight className="w-3 h-3" />
                 </span>
-                <span className="flex items-center gap-1 hover:text-white">
-                  <GitFork className="w-3.5 h-3.5 text-textMuted" />
-                  {repo.forks}
-                </span>
-              </div>
+              )}
             </div>
           </a>
         ))}

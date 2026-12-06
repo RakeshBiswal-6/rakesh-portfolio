@@ -1,42 +1,47 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { isWebGLSupported, usePrefersReducedMotion } from '../utils/accessibility';
 
-export default function Interactive3DObject({ shape = 'icosahedron', color = 0x38BDF8, size = 1.2 }) {
+export default function Interactive3DObject({
+  shape = 'icosahedron',
+  color = 0x38bdf8,
+  size = 1.2,
+}) {
   const mountRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount) return;
+    if (!mount || !isWebGLSupported()) return;
+
+    const width = mount.clientWidth || 220;
+    const height = mount.clientHeight || 220;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 3.6;
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.z = 3.7;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(mount.clientWidth, mount.clientHeight);
+    renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
-    // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-    scene.add(ambientLight);
-
-    const dirLight1 = new THREE.DirectionalLight(color, 2.5);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const dirLight1 = new THREE.DirectionalLight(color, 2.4);
     dirLight1.position.set(5, 5, 4);
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0xE2E8F0, 1.5);
+    const dirLight2 = new THREE.DirectionalLight(0xe2e8f0, 1.4);
     dirLight2.position.set(-5, -5, 2);
     scene.add(dirLight2);
 
-    // Geometries
     let geometry;
     switch (shape) {
       case 'octahedron':
         geometry = new THREE.OctahedronGeometry(size, 0);
         break;
       case 'torus':
-        geometry = new THREE.TorusGeometry(size * 0.75, 0.28, 16, 60);
+        geometry = new THREE.TorusGeometry(size * 0.72, 0.26, 16, 60);
         break;
       case 'box':
         geometry = new THREE.BoxGeometry(size * 1.1, size * 1.1, size * 1.1);
@@ -48,37 +53,49 @@ export default function Interactive3DObject({ shape = 'icosahedron', color = 0x3
     }
 
     const material = new THREE.MeshStandardMaterial({
-      color: 0x1A1E27,
+      color: 0x161a29,
       metalness: 0.85,
       roughness: 0.2,
-      wireframe: false,
     });
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    // Wireframe overlay
     const wireMat = new THREE.MeshBasicMaterial({
-      color: color,
+      color,
       wireframe: true,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.5,
     });
     const wireMesh = new THREE.Mesh(geometry, wireMat);
-    wireMesh.scale.setScalar(1.02);
+    wireMesh.scale.setScalar(1.03);
     scene.add(wireMesh);
 
-    // Mouse Interaction
-    let mouseX = 0;
-    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
     const handleMove = (e) => {
+      if (reducedMotion) return;
       const rect = mount.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      mouseX = x * 2;
-      mouseY = y * 2;
+      targetX = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2.2;
+      targetY = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2.2;
     };
 
-    mount.addEventListener('mousemove', handleMove);
+    mount.addEventListener('mousemove', handleMove, { passive: true });
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = entry.contentRect.width;
+        const h = entry.contentRect.height;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      }
+    });
+    resizeObserver.observe(mount);
 
     let animationFrameId;
     const clock = new THREE.Clock();
@@ -87,10 +104,17 @@ export default function Interactive3DObject({ shape = 'icosahedron', color = 0x3
       animationFrameId = requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
 
-      mesh.rotation.y = elapsed * 0.8 + mouseX;
-      mesh.rotation.x = elapsed * 0.5 + mouseY;
-      wireMesh.rotation.y = mesh.rotation.y;
-      wireMesh.rotation.x = mesh.rotation.x;
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+
+      if (!reducedMotion) {
+        mesh.rotation.y = elapsed * 0.65 + currentX;
+        mesh.rotation.x = elapsed * 0.4 + currentY;
+      } else {
+        mesh.rotation.y = 0.6;
+        mesh.rotation.x = 0.4;
+      }
+      wireMesh.rotation.copy(mesh.rotation);
 
       renderer.render(scene, camera);
     };
@@ -98,9 +122,10 @@ export default function Interactive3DObject({ shape = 'icosahedron', color = 0x3
     animate();
 
     return () => {
+      resizeObserver.disconnect();
       mount.removeEventListener('mousemove', handleMove);
       cancelAnimationFrame(animationFrameId);
-      if (mount && renderer.domElement) {
+      if (mount && renderer.domElement && mount.contains(renderer.domElement)) {
         mount.removeChild(renderer.domElement);
       }
       geometry.dispose();
@@ -108,11 +133,12 @@ export default function Interactive3DObject({ shape = 'icosahedron', color = 0x3
       wireMat.dispose();
       renderer.dispose();
     };
-  }, [shape, color, size]);
+  }, [shape, color, size, reducedMotion]);
 
   return (
     <div
       ref={mountRef}
+      aria-hidden="true"
       className="w-full h-full flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
     />
   );

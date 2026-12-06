@@ -1,64 +1,69 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
-import { Orbit, Layers, Sparkles } from 'lucide-react';
-import Interactive3DObject from '../components/Interactive3DObject';
+import { Orbit, Terminal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { soundEngine } from '../utils/soundEngine';
+
+const Interactive3DObject = lazy(() => import('../components/Interactive3DObject'));
 
 export default function Skills() {
-  const { skills3D } = portfolioData;
-  const [selectedDomain, setSelectedDomain] = useState(skills3D[0].id);
-  const [activeTech, setActiveTech] = useState(skills3D[0].technologies[0]);
+  const { skillCategories } = portfolioData;
+  const [selectedDomain, setSelectedDomain] = useState(skillCategories[0].id);
+  const [activeTech, setActiveTech] = useState(skillCategories[0].technologies[0]);
 
-  const currentDomain = skills3D.find((d) => d.id === selectedDomain) || skills3D[0];
+  const currentDomain =
+    skillCategories.find((d) => d.id === selectedDomain) || skillCategories[0];
 
   return (
-    <section id="skills" className="relative py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto select-none">
-      {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-16">
+    <section id="skills" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="flex flex-col items-center text-center mb-14">
         <motion.span
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-xs font-mono uppercase tracking-[0.25em] text-accentViolet mb-2 flex items-center gap-1.5"
+          className="text-xs font-mono uppercase tracking-[0.25em] text-accentViolet mb-2 flex items-center gap-2"
         >
           <Orbit className="w-3.5 h-3.5" />
-          <span>02 / 3D TECHNOLOGY UNIVERSE</span>
+          <span>03 / SOFTWARE ENGINEERING WORKSTATION</span>
         </motion.span>
         <motion.h2
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.08 }}
           className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-luxury-silver"
         >
-          SKILLS & TECHNOLOGIES
+          TECHNICAL ARCHITECTURE
         </motion.h2>
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.14 }}
           className="text-textMuted text-sm max-w-xl mt-3 font-sans"
         >
-          Select any technology to inspect its 3D architectural representation and domain description.
+          Categorized software engineering stack, core CS concepts, and verified developer tooling. Select any domain or technology to inspect its 3D module.
         </motion.p>
       </div>
 
-      {/* Domain Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-        {skills3D.map((item) => {
+      {/* Domain Tabs */}
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        {skillCategories.map((item) => {
           const isActive = selectedDomain === item.id;
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => {
+                soundEngine.playConfirm();
                 setSelectedDomain(item.id);
                 setActiveTech(item.technologies[0]);
               }}
-              className={`px-4 py-2.5 rounded-full text-xs font-mono tracking-wider transition-all duration-300 flex items-center gap-2 ${
+              className={`px-4 py-2.5 rounded-full text-xs font-mono tracking-wider transition-all duration-200 flex items-center gap-2 ${
                 isActive
                   ? 'bg-white text-darkBg font-bold shadow-luxury'
-                  : 'luxury-glass text-textMuted hover:text-white border-white/5'
+                  : 'luxury-glass text-textMuted hover:text-white border-white/10'
               }`}
             >
               <span className="text-accentViolet font-semibold">{item.id}.</span>
@@ -68,56 +73,59 @@ export default function Skills() {
         })}
       </div>
 
-      {/* Interactive 3D Technology Showcase Stage */}
+      {/* Workstation Split Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        {/* Left Column: Interactive 3D Sculpture of Active Tech */}
+        {/* Left: 3D Geometric Inspector + Live Terminal Panel */}
         <motion.div
           key={activeTech.name}
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
-          className="lg:col-span-5 rounded-3xl luxury-glass border-white/10 p-6 flex flex-col justify-between min-h-[360px] relative overflow-hidden"
+          transition={{ duration: 0.3 }}
+          className="lg:col-span-5 rounded-3xl luxury-glass border-white/10 p-6 flex flex-col justify-between min-h-[380px] hud-frame"
         >
           <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-textMuted uppercase">
-            <span className="flex items-center gap-1.5">
-              <Orbit className="w-3.5 h-3.5 text-accentViolet" />
-              <span>GEOMETRIC ARTIFACT</span>
-            </span>
-            <span className="text-accentViolet uppercase font-semibold">
-              {activeTech.geometry}
-            </span>
+            <span>3D MODULE INSPECTOR</span>
+            <span className="text-accentBlue font-semibold">{activeTech.geometry}</span>
           </div>
 
-          <div className="w-56 h-56 mx-auto relative my-2">
-            <Interactive3DObject
-              shape={activeTech.geometry}
-              color={selectedDomain === '04' ? 0xA855F7 : 0x38BDF8}
-              size={1.3}
-            />
+          <div className="w-52 h-52 mx-auto relative my-2">
+            <Suspense fallback={<div className="w-full h-full rounded-full bg-white/5 animate-pulse" />}>
+              <Interactive3DObject
+                shape={activeTech.geometry}
+                color={currentDomain.accent === 'violet' ? 0xa855f7 : 0x38bdf8}
+                size={1.25}
+              />
+            </Suspense>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-center">
-            <h4 className="text-lg font-bold font-display text-white mb-1">
-              {activeTech.name}
-            </h4>
+          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+            <h3 className="text-lg font-bold font-display text-white">{activeTech.name}</h3>
             <p className="text-xs text-textMuted font-sans leading-relaxed">
               {activeTech.description}
             </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {activeTech.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-accentViolet/10 text-accentSilver border border-accentViolet/20"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
         </motion.div>
 
-        {/* Right Column: 3D Technology Glass Cards Grid */}
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
-          <div className="p-5 rounded-2xl luxury-glass border-white/5 flex items-center justify-between">
+        {/* Right: Technology Grid + Domain Code Snippet */}
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div className="p-5 rounded-2xl luxury-glass border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span className="text-[10px] font-mono tracking-widest text-accentViolet uppercase block mb-1">
+              <span className="text-[10px] font-mono tracking-widest text-accentViolet uppercase block mb-0.5">
                 DOMAIN {currentDomain.id}
               </span>
-              <h3 className="text-xl font-bold font-display text-white">
-                {currentDomain.domain}
-              </h3>
+              <h3 className="text-xl font-bold font-display text-white">{currentDomain.domain}</h3>
             </div>
-            <span className="text-xs font-mono text-textMuted hidden sm:inline-block">
+            <span className="text-xs font-mono text-textMuted max-w-xs">
               {currentDomain.shortDesc}
             </span>
           </div>
@@ -128,38 +136,51 @@ export default function Skills() {
               return (
                 <button
                   key={tech.name}
-                  onClick={() => setActiveTech(tech)}
-                  className={`p-5 rounded-2xl text-left transition-all duration-300 relative group overflow-hidden ${
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playTick();
+                    setActiveTech(tech);
+                  }}
+                  className={`p-5 rounded-2xl text-left transition-all duration-200 relative group ${
                     isSelected
-                      ? 'luxury-glass border-accentViolet/50 bg-[#16132A] shadow-purple-glow'
-                      : 'luxury-glass border-white/5 hover:border-white/20 hover:bg-white/[0.02]'
+                      ? 'luxury-glass border-accentViolet/60 bg-[#15122B] shadow-purple-glow'
+                      : 'luxury-glass border-white/10 hover:border-white/25 hover:bg-white/[0.03]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span
-                      className={`text-sm font-semibold tracking-wide transition-colors ${
-                        isSelected ? 'text-white' : 'text-accentSilver group-hover:text-white'
-                      }`}
-                    >
+                    <span className="text-sm font-semibold tracking-wide text-white">
                       {tech.name}
                     </span>
                     <span
                       className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full ${
                         isSelected
-                          ? 'bg-accentViolet/20 text-accentViolet border border-accentViolet/30'
+                          ? 'bg-accentViolet/25 text-accentSilver border border-accentViolet/40'
                           : 'bg-white/5 text-textMuted'
                       }`}
                     >
                       {tech.geometry}
                     </span>
                   </div>
-
-                  <p className="text-xs text-textMuted font-sans line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-textMuted font-sans leading-relaxed">
                     {tech.description}
                   </p>
                 </button>
               );
             })}
+          </div>
+
+          {/* Interactive Code Workstation Panel */}
+          <div className="p-4 rounded-2xl bg-[#05070E] border border-white/10 font-mono text-xs overflow-x-auto">
+            <div className="flex items-center justify-between text-[10px] text-textMuted pb-2 mb-2 border-b border-white/5">
+              <span className="flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5 text-accentBlue" />
+                <span>workstation_preview</span>
+              </span>
+              <span className="text-accentViolet">{currentDomain.domain}</span>
+            </div>
+            <pre className="text-accentSilver whitespace-pre-wrap leading-relaxed">
+              <code>{currentDomain.codeSnippet}</code>
+            </pre>
           </div>
         </div>
       </div>

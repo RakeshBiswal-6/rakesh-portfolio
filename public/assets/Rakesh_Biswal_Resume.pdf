@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4583 >>
+stream
+BT /F2 21 Tf 0.06 0.08 0.14 rg 48 795 Td (RAKESH BISWAL) Tj ET
+BT /F1 10.5 Tf 0.35 0.22 0.72 rg 48 777 Td (Software Developer  |  Aspiring AI/ML Engineer  |  Full-Stack Developer) Tj ET
+BT /F1 8.8 Tf 0.30 0.35 0.42 rg 48 762 Td (Odisha, India   |   rakeshbiswal6804@gmail.com   |   github.com/RakeshBiswal-6   |   linkedin.com/in/rakesh-biswal) Tj ET
+0.75 G 1.0 w 48 750 m 547 750 l S
+BT /F2 10.5 Tf 0.35 0.22 0.72 rg 48 728 Td (EDUCATION) Tj ET
+0.86 G 0.6 w 48 723 m 547 723 l S
+BT /F2 10 Tf 0.10 0.12 0.18 rg 48 709 Td (B.Tech in Computer Science & Engineering) Tj ET
+BT /F1 9.5 Tf 0.35 0.38 0.45 rg 455 709 Td (2024 - Present) Tj ET
+BT /F1 9.5 Tf 0.25 0.28 0.35 rg 48 695 Td (CUPGS, BPUT - Rourkela, Odisha, India) Tj ET
+BT /F1 9 Tf 0.35 0.38 0.45 rg 48 682 Td (Relevant Focus: Data Structures & Algorithms, OOP, Operating Systems & Networking, Machine Learning) Tj ET
+BT /F2 10.5 Tf 0.35 0.22 0.72 rg 48 660 Td (EXPERIENCE) Tj ET
+0.86 G 0.6 w 48 655 m 547 655 l S
+BT /F2 10 Tf 0.10 0.12 0.18 rg 48 641 Td (Machine Learning Intern) Tj ET
+BT /F1 9.5 Tf 0.35 0.38 0.45 rg 495 641 Td (2024) Tj ET
+BT /F1 9.5 Tf 0.25 0.28 0.35 rg 48 627 Td (Jyesta Corporate Entity / Partnered with E-Cell, IIT Roorkee) Tj ET
+BT /F1 9.2 Tf 0.18 0.20 0.25 rg 56 613 Td (- Built structured data cleaning and preprocessing pipelines for analytical datasets.) Tj ET
+BT /F1 9.2 Tf 0.18 0.20 0.25 rg 56 600 Td (- Prototyped predictive and recommendation workflows using feature engineering techniques.) Tj ET
+BT /F1 9.2 Tf 0.18 0.20 0.25 rg 56 587 Td (- Evaluated model performance using standard validation and evaluation metrics.) Tj ET
+BT /F2 10.5 Tf 0.35 0.22 0.72 rg 48 564 Td (TECHNICAL SKILLS) Tj ET
+0.86 G 0.6 w 48 559 m 547 559 l S
+BT /F2 9.2 Tf 0.10 0.12 0.18 rg 48 545 Td (Programming:) Tj ET
+BT /F1 9.2 Tf 0.22 0.25 0.32 rg 165 545 Td (Python, Java, C++, JavaScript) Tj ET
+BT /F2 9.2 Tf 0.10 0.12 0.18 rg 48 531 Td (AI & Machine Learning:) Tj ET
+BT /F1 9.2 Tf 0.22 0.25 0.32 rg 165 531 Td (Machine Learning, Deep Learning \(Keras\), OpenCV, Scikit-Learn, Pandas, Plotly) Tj ET
+BT /F2 9.2 Tf 0.10 0.12 0.18 rg 48 517 Td (Frontend:) Tj ET
+BT /F1 9.2 Tf 0.22 0.25 0.32 rg 165 517 Td (React.js, Three.js / React Three Fiber, Tailwind CSS, HTML5, CSS3, GSAP, Framer Motion) Tj ET
+BT /F2 9.2 Tf 0.10 0.12 0.18 rg 48 503 Td (Backend & Databases:) Tj ET
+BT /F1 9.2 Tf 0.22 0.25 0.32 rg 165 503 Td (Node.js, Full-Stack Web Development, REST APIs \(TMDB\), Firebase, SQLite, Streamlit) Tj ET
+BT /F2 9.2 Tf 0.10 0.12 0.18 rg 48 489 Td (Core CS & Tools:) Tj ET
+BT /F1 9.2 Tf 0.22 0.25 0.32 rg 165 489 Td (Data Structures & Algorithms, OOP, System Design, Git, GitHub, VS Code) Tj ET
+BT /F2 10.5 Tf 0.35 0.22 0.72 rg 48 465 Td (SELECTED PROJECTS) Tj ET
+0.86 G 0.6 w 48 460 m 547 460 l S
+BT /F2 9.8 Tf 0.10 0.12 0.18 rg 48 446 Td (Face Recognition Attendance System) Tj ET
+BT /F1 8.6 Tf 0.35 0.22 0.72 rg 48 434 Td (Stack: Python, OpenCV, Keras, Flutter/Web, Firebase, SQLite) Tj ET
+BT /F1 9 Tf 0.22 0.25 0.32 rg 48 422 Td (Automated biometric attendance system combining facial recognition with QR validation and geo-fencing.) Tj ET
+BT /F2 9.8 Tf 0.10 0.12 0.18 rg 48 405 Td (Air Quality Monitoring & Prediction) Tj ET
+BT /F1 8.6 Tf 0.35 0.22 0.72 rg 48 393 Td (Stack: Python, Random Forest, Scikit-Learn, Plotly, Pandas) Tj ET
+BT /F1 9 Tf 0.22 0.25 0.32 rg 48 381 Td (Environmental analytics platform analyzing pollutants \(PM2.5, PM10, NO2, SO2, CO\) to predict AQI.) Tj ET
+BT /F2 9.8 Tf 0.10 0.12 0.18 rg 48 364 Td (Movie Recommendation System) Tj ET
+BT /F1 8.6 Tf 0.35 0.22 0.72 rg 48 352 Td (Stack: Python, NLP Vectorization, Cosine Similarity, TMDB API, Streamlit) Tj ET
+BT /F1 9 Tf 0.22 0.25 0.32 rg 48 340 Td (Content-based discovery engine matching plot metadata, genres, and cast via cosine similarity.) Tj ET
+BT /F2 9.8 Tf 0.10 0.12 0.18 rg 48 323 Td (Immersive 3D Personal Developer Portfolio) Tj ET
+BT /F1 8.6 Tf 0.35 0.22 0.72 rg 48 311 Td (Stack: React 18, Three.js, React Three Fiber, GSAP, Tailwind CSS) Tj ET
+BT /F1 9 Tf 0.22 0.25 0.32 rg 48 299 Td (Interactive 3D developer portfolio with neural visualizations, AI pipeline lab, and live GitHub telemetry.) Tj ET
+BT /F2 10.5 Tf 0.35 0.22 0.72 rg 48 276 Td (CERTIFICATIONS & ACTIVITIES) Tj ET
+0.86 G 0.6 w 48 271 m 547 271 l S
+BT /F1 9.2 Tf 0.18 0.20 0.25 rg 48 257 Td (- Hackathons & Technical Events \(2024 - 2025\): Collaborative prototype sprints & AI/ML integration.) Tj ET
+BT /F1 9.2 Tf 0.18 0.20 0.25 rg 48 243 Td (- Technical Training \(2023 - 2024\): Python for Data Science, Full-Stack Web Foundations, Git Version Control.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004886 00000 n 
+0000004956 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5031
+%%EOF

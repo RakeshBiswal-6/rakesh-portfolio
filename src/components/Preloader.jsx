@@ -1,120 +1,134 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { usePrefersReducedMotion } from '../utils/accessibility';
+
+const STATUS_LINES = [
+  'INITIALIZING DIGITAL IDENTITY...',
+  'LOADING CREATIVE ENVIRONMENT...',
+  'AI SYSTEM ONLINE...',
+  'WELCOME TO MY WORLD.',
+];
 
 export default function Preloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [statusIndex, setStatusIndex] = useState(0);
+  const reducedMotion = usePrefersReducedMotion();
 
-  const statuses = [
-    "INITIALIZING CORE SYSTEMS...",
-    "COMPILING 3D SHADERS...",
-    "CALIBRATING NEURAL MODELS...",
-    "SYNCHRONIZING INTERFACES...",
-    "WELCOME TO RAKESH BISWAL'S WORLD."
-  ];
+  const finishIntro = useCallback(() => {
+    if (onComplete) onComplete();
+  }, [onComplete]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    if (reducedMotion) {
+      finishIntro();
+      return;
+    }
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        finishIntro();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
-          clearInterval(timer);
-          setTimeout(() => {
-            if (onComplete) onComplete();
-          }, 600);
+          clearInterval(interval);
+          setTimeout(finishIntro, 320);
           return 100;
         }
-        const increment = Math.floor(Math.random() * 8) + 3;
-        const nextVal = Math.min(prev + increment, 100);
-        
-        // update status messages based on progress
-        const sIdx = Math.min(Math.floor((nextVal / 100) * statuses.length), statuses.length - 1);
-        setStatusIndex(sIdx);
-        
+        const nextVal = Math.min(prev + 7, 100);
+        const idx = Math.min(
+          Math.floor((nextVal / 100) * STATUS_LINES.length),
+          STATUS_LINES.length - 1
+        );
+        setStatusIndex(idx);
         return nextVal;
       });
-    }, 45);
+    }, 38);
 
-    return () => clearInterval(timer);
-  }, [onComplete]);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearInterval(interval);
+    };
+  }, [reducedMotion, finishIntro]);
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        y: -40,
-        filter: "blur(12px)",
-        transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] }
+        y: -24,
+        filter: 'blur(10px)',
+        transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] },
       }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030712] text-white px-6 select-none overflow-hidden"
+      role="status"
+      aria-label="Loading portfolio experience"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#04050A] text-white px-6 select-none overflow-hidden"
     >
-      {/* Background ambient glow */}
-      <div className="absolute w-[450px] h-[450px] bg-neonCyan/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
-      <div className="absolute w-[450px] h-[450px] bg-neonMagenta/15 rounded-full blur-[120px] pointer-events-none -bottom-20 -right-20 animate-pulse-slow" />
+      {/* Subtle Ambient Light */}
+      <div className="absolute w-[420px] h-[420px] bg-accentViolet/15 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute w-[340px] h-[340px] bg-accentBlue/10 rounded-full blur-[120px] pointer-events-none bottom-10 right-10" />
 
-      {/* Cyber Grid Lines */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+      {/* Technical Grid */}
+      <div className="absolute inset-0 contour-bg opacity-80 pointer-events-none" />
+
+      {/* Skip Action */}
+      <button
+        onClick={finishIntro}
+        className="absolute top-6 right-6 z-20 px-3.5 py-1.5 rounded-full luxury-glass border-white/10 hover:border-accentViolet/50 text-[11px] font-mono text-textMuted hover:text-white transition-all flex items-center gap-1.5"
+      >
+        <span>SKIP INTRO</span>
+        <ArrowRight className="w-3 h-3 text-accentViolet" />
+      </button>
 
       <div className="relative z-10 w-full max-w-md flex flex-col items-center text-center">
-        {/* Brand Monogram */}
+        {/* Animated RB Monogram */}
         <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
+          initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="w-20 h-20 rounded-2xl p-[1px] bg-gradient-to-tr from-neonCyan via-neonPurple to-neonMagenta mb-8 shadow-[0_0_35px_rgba(0,245,255,0.3)]"
+          transition={{ duration: 0.45 }}
+          className="relative w-20 h-20 rounded-2xl luxury-glass border-accentViolet/40 flex items-center justify-center mb-7 shadow-purple-glow hud-frame"
         >
-          <div className="w-full h-full bg-[#070c18] rounded-2xl flex items-center justify-center">
-            <span className="font-display font-extrabold text-2xl tracking-wider text-gradient">
-              RB
-            </span>
-          </div>
+          <span className="font-display font-extrabold text-2xl tracking-tight text-gradient-purple">
+            RB
+          </span>
         </motion.div>
 
-        {/* Name Reveal */}
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.7 }}
-          className="space-y-1 mb-8"
+          transition={{ delay: 0.1, duration: 0.45 }}
+          className="space-y-1.5 mb-8"
         >
-          <span className="text-xs uppercase tracking-[0.35em] text-cyan-400/80 font-mono">
-            PORTFOLIO EXPERIENCE
+          <span className="text-[10px] uppercase tracking-[0.35em] text-accentBlue font-mono block">
+            DIGITAL ENGINEERING INTERFACE
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display">
-            RAKESH <span className="text-gradient">BISWAL</span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-white">
+            RAKESH <span className="text-gradient-purple">BISWAL</span>
           </h1>
         </motion.div>
 
-        {/* Progress Display */}
-        <div className="w-full space-y-3">
-          <div className="flex justify-between items-end text-xs font-mono text-gray-400">
-            <span className="text-neonCyan animate-pulse">
-              {statuses[statusIndex]}
-            </span>
-            <span className="font-bold text-white text-base">
-              {progress}%
-            </span>
+        {/* Progress Bar & Telemetry */}
+        <div className="w-full space-y-2.5">
+          <div className="flex justify-between items-center text-[11px] font-mono">
+            <span className="text-accentBlue tracking-wider">{STATUS_LINES[statusIndex]}</span>
+            <span className="text-white font-semibold tabular-nums">{progress}%</span>
           </div>
 
-          {/* Progress Bar with glowing head */}
-          <div className="relative w-full h-[3px] bg-gray-800/80 rounded-full overflow-hidden">
+          <div className="relative w-full h-[3px] bg-white/10 rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-gradient-to-r from-neonCyan via-neonPurple to-neonMagenta"
+              className="h-full bg-gradient-to-r from-accentViolet via-accentPurple to-accentBlue"
               style={{ width: `${progress}%` }}
-              transition={{ ease: "easeOut" }}
             />
           </div>
         </div>
 
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
-          transition={{ delay: 0.4 }}
-          className="mt-8 text-xs font-mono text-gray-400 tracking-wider"
-        >
-          AI/ML · FULL-STACK · CREATIVE DEVELOPMENT
-        </motion.p>
+        <p className="mt-6 text-[10px] font-mono text-textMuted tracking-[0.22em]">
+          AI / ML · FULL-STACK · CREATIVE COMPUTING
+        </p>
       </div>
     </motion.div>
   );
