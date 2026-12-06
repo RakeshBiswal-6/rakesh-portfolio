@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import ScrollProgress from './components/ScrollProgress';
 import Preloader from './components/Preloader';
-import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import IsometricHUD from './components/IsometricHUD';
 import SideSectionRail from './components/SideSectionRail';
@@ -72,9 +71,6 @@ export default function App() {
 
       {/* Precision Scroll Progress */}
       <ScrollProgress />
-
-      {/* Desktop Custom Reticle Cursor */}
-      <CustomCursor />
 
       {/* Cinematic Intro Sequence (Short & Skippable) */}
       <AnimatePresence>
